@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SerKal help</title>
+<link rel="stylesheet" href="/serkal-shell.css">
+<link rel="alternate" hreflang="de" href="/serkal-app-hilfe.html">
+<style>
+main {max-width:52rem;margin:auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 3rem}
+header {background:#eef0f6;border-bottom:1px solid #d5dae7}
+header > div {max-width:52rem;margin:auto;padding:1rem clamp(1rem,4vw,2.5rem);display:flex;justify-content:space-between}
+header strong {color:#31427f;font-size:1.2rem}
+h1 {font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.4em 0}
+h2 {margin:1.8em 0 .5em;color:#283b75}
+nav {display:flex;flex-wrap:wrap;gap:.55rem;margin:1.15rem 0}
+nav a {display:inline-block;background:white;border:1px solid #c8d1e5;border-radius:.5rem;padding:.55rem .8rem}
+dl {background:white;border:1px solid #d9deeb;border-radius:.75rem;padding:.15rem 1rem}
+dt {font-weight:bold;margin-top:1rem;color:#283b75}
+dd {margin:.28rem 0 1rem}
+a {color:#263c80;text-underline-offset:.15em}
+a:focus-visible {outline:3px solid #4862a2;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div><strong>SerKal</strong><a href="/serkal-app-hilfe.html" lang="de">Deutsch</a></div></header>
+<main>
+<h1>SerKal help</h1>
+<p>Find the controls you need in SerKal for Windows and Android. Start with the task you are working on.</p>
+<nav aria-label="Contents"><a href="#screen">Screen layout</a> <a href="#menu">Menu</a> <a href="#bar">Bottom bar</a> <a href="#faq">Frequently asked questions</a></nav>
+<section aria-labelledby="screen"><h2 id="screen">Screen layout</h2><dl>
+<dt>Search</dt><dd>Enter the series title. Add the year if several series have the same name. Use S to specify a season. Choose a result and select Add to archive. Check the title and season before confirming. Reset clears the search.</dd>
+<dt>Entry</dt><dd>View the selected season’s details. Select an archive row to edit your own note. The question mark by the note explains how to enter a provider or adjust dates.</dd>
+<dt>Archive</dt><dd>Select a season to open it. Use Date or A–Z to change the sort order. Select the status marker of a released season to toggle its watched status.</dd>
+</dl></section>
+<section aria-labelledby="menu"><h2 id="menu">Menu</h2><dl>
+<dt>TMDB (Google) or API key</dt><dd>Choose your search access. When central SerKal access is available, SerKal provides the API key. You can still use your own.</dd>
+<dt>Google account</dt><dd>Connect Google or switch accounts where this option appears. Use the same account on your devices to load the same archive saved with Google.</dd>
+<dt>Sync now</dt><dd>Starts archive synchronisation. Check the resulting status message.</dd>
+<dt>Reload archive</dt><dd>Reads the archive again. Save outstanding edits first.</dd>
+<dt>Maintenance</dt><dd>Checks archived series for new seasons and changed dates. If asked for a streaming country, enter the country you use, such as GB or US.</dd>
+<dt>Last maintenance results</dt><dd>Shows the previous report. A season premiere may be known while dates for individual episodes are still pending.</dd>
+</dl></section>
+<section aria-labelledby="bar"><h2 id="bar">Bottom bar</h2><dl>
+<dt>Deutsch / English and Light / Dark</dt><dd>Change the language or colour scheme.</dd>
+<dt>Open calendar</dt><dd>Opens your Google Calendar. Check the selected account if events are missing.</dd>
+<dt>Help</dt><dd>Opens this guide.</dd>
+<dt>Delete</dt><dd>Select the correct archive row first. Read the confirmation dialog to see whether it covers a season or the whole series and its calendar events.</dd>
+<dt>Log</dt><dd>Shows technical details. Copy the exact error message when reporting a problem.</dd>
+<dt>Status indicator</dt><dd>Shows progress while saving or transferring. Read the accompanying message or the closing report.</dd>
+<dt>Exit SerKal</dt><dd>Closes the session normally. If you made changes, wait for the closing message before continuing on another device.</dd>
+</dl></section>
+<section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><dl>
+<dt>Why can’t I find my series?</dt><dd>Check the title and try without the year first. If searches return no results at all, check your connection and search access.</dd>
+<dt>Why are there no episode dates?</dt><dd>A premiere may be announced before episode dates become available. Maintenance can pick up dates once they are known.</dd>
+<dt>Why are events missing from my calendar?</dt><dd>Check your Google account, whether the SerKal calendar is visible, and the closing message in SerKal.</dd>
+<dt>Can I use my own API key?</dt><dd>Yes. Choose personal access and follow the <a href='/tmdb-help.html'>guide to setting up your own API key</a>.</dd>
+</dl></section>
+</main>
+</body>
+</html>
