@@ -117,3 +117,7 @@ Neuere Freigaben ausschließlich aus dem gemeinsamen Schwarzen Brett und dem bel
 ## Google Search Console – Bestätigungsdatei
 
 Die Datei `up/google911c81a59d3d0a4d.html` bestätigt die Inhaberschaft von serkal.de für Google Search Console. **Dateiname, Inhalt und Speicherort beibehalten.** Nach Website-Uploads muss sie weiterhin direkt unter https://serkal.de/google911c81a59d3d0a4d.html abrufbar sein. Die Datei bei Aufräumarbeiten und Veröffentlichungen im Ordner `up` belassen.
+
+## Start- und Downloadadressen
+
+Die kanonischen Startadressen sind `/index.html` und `/index-en.html`. Der Abruf von `/` führt zur deutschen Startseite. Veröffentlichungsdateien wie Installer, APK und Prüfsummen liegen unter `up/dl` und sind öffentlich unter `/dl/` mit Dateinamen erreichbar. Die bisherigen öffentlichen Dateilinks unter `/download/` werden weitergeleitet. Die Funktion `/start` bleibt der Aufruf für SerKal Desktop.

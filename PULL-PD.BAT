@@ -5,10 +5,10 @@ title SERKAL - GitHub holen und serkal.de aktualisieren
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
 set "UPLOAD_ROOT=%ROOT%\up"
-set "INSTALLER=%UPLOAD_ROOT%\download\serkal-desktop.exe"
-set "CHECKSUM=%UPLOAD_ROOT%\download\serkal-desktop.sha256"
-set "ANDROID=%UPLOAD_ROOT%\download\serkal-android.apk"
-set "ANDROID_CHECKSUM=%UPLOAD_ROOT%\download\serkal-android.sha256"
+set "INSTALLER=%UPLOAD_ROOT%\dl\serkal-desktop.exe"
+set "CHECKSUM=%UPLOAD_ROOT%\dl\serkal-desktop.sha256"
+set "ANDROID=%UPLOAD_ROOT%\dl\serkal-android.apk"
+set "ANDROID_CHECKSUM=%UPLOAD_ROOT%\dl\serkal-android.sha256"
 set "DOWNLOAD_DE=%UPLOAD_ROOT%\serkal-installieren.html"
 set "DOWNLOAD_EN=%UPLOAD_ROOT%\install-serkal.html"
 set "WINSCP_EXE=%ProgramFiles(x86)%\WinSCP\WinSCP.com"
@@ -38,7 +38,7 @@ if errorlevel 1 goto CD_ERROR
 rem Die freigegebenen lokalen EXE-/APK-Artefakte duerfen bewusst neuer als GitHub sein.
 rem Alle anderen lokalen, vorgemerkten oder nicht erfassten Dateien bleiben ein Abbruchgrund.
 set "STATUS_FILE=%TEMP%\serkal_git_status.txt"
-git status --porcelain --untracked-files=all -- . ":(exclude)up/download/serkal-desktop.exe" ":(exclude)up/download/serkal-desktop.sha256" ":(exclude)up/download/serkal-android.apk" ":(exclude)up/download/serkal-android.sha256" > "%STATUS_FILE%"
+git status --porcelain --untracked-files=all -- . ":(exclude)up/dl/serkal-desktop.exe" ":(exclude)up/dl/serkal-desktop.sha256" ":(exclude)up/dl/serkal-android.apk" ":(exclude)up/dl/serkal-android.sha256" > "%STATUS_FILE%"
 for %%F in ("%STATUS_FILE%") do if %%~zF GTR 0 goto LOCAL_CHANGES
 del /q "%STATUS_FILE%" >nul 2>nul
 
@@ -96,13 +96,13 @@ if /i not "%ANDROID_ACTUAL_SHA256%"=="%ANDROID_EXPECTED_SHA256%" goto ANDROID_CH
 if not exist "%DOWNLOAD_DE%" goto NO_DOWNLOAD_PAGE
 if not exist "%DOWNLOAD_EN%" goto NO_DOWNLOAD_PAGE
 
-findstr /C:"/download/serkal-desktop.exe" "%DOWNLOAD_DE%" >nul
+findstr /C:"/dl/serkal-desktop.exe" "%DOWNLOAD_DE%" >nul
 if errorlevel 1 goto DOWNLOAD_LINK_ERROR
-findstr /C:"/download/serkal-desktop.exe" "%DOWNLOAD_EN%" >nul
+findstr /C:"/dl/serkal-desktop.exe" "%DOWNLOAD_EN%" >nul
 if errorlevel 1 goto DOWNLOAD_LINK_ERROR
-findstr /C:"/download/serkal-android.apk" "%DOWNLOAD_DE%" >nul
+findstr /C:"/dl/serkal-android.apk" "%DOWNLOAD_DE%" >nul
 if errorlevel 1 goto DOWNLOAD_LINK_ERROR
-findstr /C:"/download/serkal-android.apk" "%DOWNLOAD_EN%" >nul
+findstr /C:"/dl/serkal-android.apk" "%DOWNLOAD_EN%" >nul
 if errorlevel 1 goto DOWNLOAD_LINK_ERROR
 
 echo Installer gefunden: "%INSTALLER%"
@@ -137,14 +137,15 @@ echo.
 >>"%WINSCP_SCRIPT%" echo cd "%REMOTE_DIR%"
 >>"%WINSCP_SCRIPT%" echo synchronize remote "." "."
 rem Release-Kerndateien immer ausdruecklich ueberschreiben; Zeitstempel duerfen sie nicht auslassen.
+>>"%WINSCP_SCRIPT%" echo put -transfer=binary ".htaccess" ".htaccess"
 >>"%WINSCP_SCRIPT%" echo put -transfer=ascii "serkal-installieren.html" "serkal-installieren.html"
 >>"%WINSCP_SCRIPT%" echo put -transfer=ascii "install-serkal.html" "install-serkal.html"
 >>"%WINSCP_SCRIPT%" echo put -transfer=ascii "neu-in-1.2.html" "neu-in-1.2.html"
 >>"%WINSCP_SCRIPT%" echo put -transfer=ascii "whats-new-1.2.html" "whats-new-1.2.html"
->>"%WINSCP_SCRIPT%" echo put -transfer=binary "download\serkal-desktop.exe" "download/serkal-desktop.exe"
->>"%WINSCP_SCRIPT%" echo put -transfer=binary "download\serkal-desktop.sha256" "download/serkal-desktop.sha256"
->>"%WINSCP_SCRIPT%" echo put -transfer=binary "download\serkal-android.apk" "download/serkal-android.apk"
->>"%WINSCP_SCRIPT%" echo put -transfer=binary "download\serkal-android.sha256" "download/serkal-android.sha256"
+>>"%WINSCP_SCRIPT%" echo put -transfer=binary "dl\serkal-desktop.exe" "dl/serkal-desktop.exe"
+>>"%WINSCP_SCRIPT%" echo put -transfer=binary "dl\serkal-desktop.sha256" "dl/serkal-desktop.sha256"
+>>"%WINSCP_SCRIPT%" echo put -transfer=binary "dl\serkal-android.apk" "dl/serkal-android.apk"
+>>"%WINSCP_SCRIPT%" echo put -transfer=binary "dl\serkal-android.sha256" "dl/serkal-android.sha256"
 >>"%WINSCP_SCRIPT%" echo exit
 
 "%WINSCP_EXE%" /script="%WINSCP_SCRIPT%" /log="%WINSCP_LOG%"
@@ -260,7 +261,7 @@ goto FAIL
 
 :DOWNLOAD_LINK_ERROR
 echo FEHLER: Die Downloadseiten zeigen noch nicht beide auf:
-echo /download/serkal-desktop.exe und /download/serkal-android.apk
+echo /dl/serkal-desktop.exe und /dl/serkal-android.apk
 goto FAIL
 
 :NO_SAVED_SESSION

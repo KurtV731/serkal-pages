@@ -109,10 +109,10 @@ Die Windows-Protokollregistrierung selbst ist Installer-Aufgabe.
 ## 8. Download und Veröffentlichung
 
 Aktueller öffentlicher Website-Pfad für den Installer:
-`/download/serkal-desktop.exe`
+`/dl/serkal-desktop.exe`
 
 Klassische ZIP:
-`/download/serkal.zip`
+`/dl/serkal.zip`
 
 Regel: Erst existiert ein geprüftes und freigegebenes Veröffentlichungsartefakt, danach verlinkt die Website darauf. Website erzeugt keinen Installer und ändert keine Desktop-Versionierung.
 
@@ -121,7 +121,7 @@ Regel: Erst existiert ein geprüftes und freigegebenes Veröffentlichungsartefak
 ## 9. Aktueller Website-Zustand am 09.09.2026 – NICHT als fertig betrachten
 
 Ein Teil der Hauptseiten wurde bereits auf ein kompakteres Schema gebracht, darunter:
-- `start.html`, `start-en.html`
+- `index.html`, `index-en.html`
 - `download.html`, `download-en.html`
 - `installation.html`, `installation-en.html`
 - `about.html`, `about-en.html`
@@ -144,8 +144,8 @@ Noch sichtbar alte bzw. besonders prüfbedürftige Bereiche sind u. a.:
 ## 10. Index / Haustür
 
 `up/index.html` ist die öffentliche Sprach- und Einstiegsauswahl für SerKal. Sie führt
-direkt zur deutschen Startseite `start.html` oder zur englischen Startseite
-`start-en.html`. Die frühere Warn-/Umbauseite ist nicht mehr der aktuelle Stand.
+direkt zur deutschen Startseite `index.html` oder zur englischen Startseite
+`index-en.html`. Die frühere Warn-/Umbauseite ist nicht mehr der aktuelle Stand.
 
 Die Datei `up/start` ist davon zu unterscheiden: Sie ist keine normale Inhaltsseite,
 sondern ausschließlich die Komfort-Brücke zum installierten Programm über
