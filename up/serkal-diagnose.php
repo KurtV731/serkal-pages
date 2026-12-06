@@ -44,7 +44,8 @@ if ($reply !== '') $body .= "Kontakt: $reply\n";
 if (trim($comment) !== '') $body .= "\nKommentar:\n$comment\n";
 $body .= $attach ? "\nDer Diagnosebericht liegt als Textdatei bei.\n" : "\n$report";
 $encode = static function (string $text): string { return chunk_split(base64_encode($text), 76, "\r\n"); };
-$headers = "From: SerKal Diagnose <support@serkal.de>\r\nMIME-Version: 1.0\r\n";
+$senderName = $reply === '' ? 'SerKal Diagnose' : '"' . addcslashes($reply, "\\\"") . '"';
+$headers = "From: $senderName <support@serkal.de>\r\nMIME-Version: 1.0\r\n";
 if ($reply !== '') $headers .= "Reply-To: $reply\r\n";
 if ($attach) {
     $boundary = 'serkal-' . bin2hex(random_bytes(16));
