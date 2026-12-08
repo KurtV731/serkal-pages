@@ -7,8 +7,12 @@ RewriteRule ^(.*)$ https://serkal.de/$1 [R=301,L]
 
 # Die Hauptadressen der deutschen und englischen Startseiten
 RewriteRule ^$ https://serkal.de/index.html [R=301,L]
-RewriteRule ^start\.html$ https://serkal.de/index.html [R=301,L]
-RewriteRule ^(?:start-en\.html|home-en\.html|index-en|index\.en\.html)$ https://serkal.de/index-en.html [R=301,L]
+
+
+# Alte Startadressen dauerhaft stilllegen.
+# THE_REQUEST erfasst auch Alias-Aufrufe, die Apache per MultiViews aufloest.
+RewriteCond %{THE_REQUEST} "\s/+(?:start\.html|start-en\.html|home-en\.html|index-en|index\.en\.html)(?:[?\s])"
+RewriteRule ^ - [G,L]
 
 # Downloadseiten und alte Dateilinks
 RewriteRule ^(?:dl|download)/?$ https://serkal.de/serkal-installieren.html [R=301,L]
