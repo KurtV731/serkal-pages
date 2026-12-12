@@ -280,10 +280,10 @@ goto FAIL
 echo.
 echo Es wurde nicht erfolgreich veroeffentlicht.
 echo.
-pause
+if not defined SERKAL_NO_PAUSE pause
 exit /b 1
 
 :SUCCESS
 echo.
-pause
+if not defined SERKAL_NO_PAUSE pause
 exit /b 0
