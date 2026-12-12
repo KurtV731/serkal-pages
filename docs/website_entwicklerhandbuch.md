@@ -1,6 +1,6 @@
 # SerKal Website – Entwicklerhandbuch
 
-Stand: 08.12.2026
+Stand: 12.12.2026
 
 ## Zuständigkeit und Arbeitsstand
 
@@ -20,6 +20,7 @@ Stand: 08.12.2026
 ## Installationsseiten, Downloads und Veröffentlichung
 
 - Die Installationsseiten sind `/serkal-installieren.html` und `/install-serkal.html`. Dateien und Prüfsummen liegen unter `up/dl` und sind öffentlich unter `/dl/` mit Dateinamen erreichbar. Alte Downloadadressen richten sich nach den Regeln in `up/.htaccess`.
+- Die Windows-Installationshilfe steht unter `/installation.html` und `/installation-en.html`. Der öffentliche Download für Windows ist das Squirrel-Setup `serkal-desktop.exe`. Es installiert für das aktuelle Windows-Konto ohne Zielordnerdialog. Die Hilfe beschreibt ein manuell gestartetes Setup für spätere Updates.
 - Prüfsummen und Freigabe prüfen, bevor Installationsdateien veröffentlicht werden. Windows-Installer, Website-APK und Play-Test sind getrennte Veröffentlichungen.
 - Auf Kurts PC liegt die Website unter `C:\ppd\serkal\serkal-pages`. `PULL-PD.BAT` prüft den Arbeitsbaum, holt Git und Git LFS, prüft die Installationsdateien und synchronisiert `up` per WinSCP nach `/serkal.de/`. `NUR-WEBSITE-HOCHLADEN.BAT` lädt den lokalen Stand ohne Pull hoch.
 - Bei blockiertem Pull zuerst die lokalen Änderungen ermitteln. Für einen freigegebenen Einzelupload die betreffende Datei aus dem geprüften Commit gezielt per WinSCP übertragen. Schlüssel, Tokens und Inhalte aus `up/privat` gehören weder in Git noch in einen allgemeinen Website-Upload.
