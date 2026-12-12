@@ -77,6 +77,10 @@ set "ACTUAL_SHA256="
 for /f "usebackq delims=" %%H in (`powershell -NoProfile -Command "(Get-FileHash -Algorithm SHA256 -LiteralPath '%INSTALLER%').Hash.ToLowerInvariant()"`) do set "ACTUAL_SHA256=%%H"
 if not defined ACTUAL_SHA256 goto CHECKSUM_INVALID
 if /i not "%ACTUAL_SHA256%"=="%EXPECTED_SHA256%" goto CHECKSUM_MISMATCH
+rem Nur den fuer die Website festgelegten Windows-Installer uebertragen.
+set "WEBSITE_WINDOWS_SHA256="
+for /f "usebackq tokens=1" %%H in ("%ROOT%\WINDOWS-RELEASE.sha256") do if not defined WEBSITE_WINDOWS_SHA256 set "WEBSITE_WINDOWS_SHA256=%%H"
+if /i not "%ACTUAL_SHA256%"=="%WEBSITE_WINDOWS_SHA256%" goto WINDOWS_RELEASE_MISMATCH
 
 if not exist "%ANDROID%" goto NO_ANDROID
 for %%F in ("%ANDROID%") do set "ANDROID_SIZE=%%~zF"
@@ -228,6 +232,12 @@ echo FEHLER: serkal-desktop.exe stimmt nicht mit der festgeschriebenen Pruefsumm
 echo Erwartet: %EXPECTED_SHA256%
 echo Vorhanden: %ACTUAL_SHA256%
 echo Es wurde nichts auf serkal.de hochgeladen.
+goto FAIL
+
+:WINDOWS_RELEASE_MISMATCH
+echo FEHLER: Die lokale Windows-EXE entspricht nicht der freigegebenen Website-Version.
+echo Erwartet: %WEBSITE_WINDOWS_SHA256%
+echo Vorhanden: %ACTUAL_SHA256%
 goto FAIL
 
 :NO_ANDROID
