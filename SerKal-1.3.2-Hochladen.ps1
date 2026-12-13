@@ -60,7 +60,7 @@ try {
     }
     foreach ($page in $pages) {
         $live = Invoke-WebRequest -UseBasicParsing -Uri "https://serkal.de/${page}?release=132"
-        if ((Get-ResponseText $live) -ne (Get-Content -LiteralPath "$stage\up\$page" -Raw -Encoding UTF8).Trim()) { throw "Live-Seite abweichend: $page" }
+        if (((Get-ResponseText $live) -replace "`r`n", "`n") -cne ((Get-Content -LiteralPath "$stage\up\$page" -Raw -Encoding UTF8).Trim() -replace "`r`n", "`n")) { throw "Live-Seite abweichend: $page" }
     }
     Write-Host 'FERTIG: Windows, Ubuntu und die Website sind live geprueft.'
 } catch {
