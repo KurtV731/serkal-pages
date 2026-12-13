@@ -61,8 +61,9 @@ try {
         Invoke-WebRequest -UseBasicParsing -Uri "https://serkal.de/dl/$($package.Target)?release=132" -OutFile $download
         if ((Get-FileHash -LiteralPath $download -Algorithm SHA256).Hash -ne $package.Hash) { throw "Live-Pruefsumme abweichend: $($package.Target)" }
     }
+    $verificationId = [guid]::NewGuid().ToString('N')
     foreach ($page in $pages) {
-        $live = Invoke-WebRequest -UseBasicParsing -Uri "https://serkal.de/${page}?release=132"
+        $live = Invoke-WebRequest -UseBasicParsing -Uri "https://serkal.de/${page}?verify=$verificationId"
         if (((Get-ResponseText $live) -replace "`r`n", "`n") -cne ((Get-Content -LiteralPath "$stage\up\$page" -Raw -Encoding UTF8).Trim() -replace "`r`n", "`n")) { throw "Live-Seite abweichend: $page" }
     }
     if ($NurWebseiten) { Write-Host 'FERTIG: Website ist live geprueft.' }
