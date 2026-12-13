@@ -11,11 +11,11 @@ $pages = @('installation.html','installation-en.html','neu-in-1.2.html','whats-n
 try {
     New-Item -ItemType Directory -Path $stage | Out-Null
     foreach ($package in $packages) {
-        $source = @($repository, (Join-Path $env:USERPROFILE 'Downloads')) |
+        $source = @('C:\aus_check', $repository) |
             ForEach-Object { Join-Path $_ $package.Source } |
             Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
             Select-Object -First 1
-        if (!$source) { throw "Datei fehlt im Downloadordner: $($package.Source)" }
+        if (!$source) { throw "Datei fehlt in C:\aus_check: $($package.Source)" }
         $target = Join-Path $stage $package.Target
         Copy-Item -LiteralPath $source -Destination $target
         if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $package.Hash) {
