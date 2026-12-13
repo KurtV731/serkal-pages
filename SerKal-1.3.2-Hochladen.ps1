@@ -45,16 +45,22 @@ try {
     & $winScp "/script=$stage\upload.txt"
     if ($LASTEXITCODE -ne 0) { throw 'Der Upload wurde unterbrochen. WinSCP-Ausgabe pruefen.' }
     Write-Host 'Upload fertig. Pruefe jetzt die oeffentlichen Dateien.'
+    function Get-ResponseText($response) {
+        if ($response.Content -is [byte[]]) {
+            return [Text.Encoding]::UTF8.GetString($response.Content).Trim()
+        }
+        return ([string]$response.Content).Trim()
+    }
     foreach ($package in $packages) {
         $download = Join-Path $stage 'live-package'
         $sum = Invoke-WebRequest -UseBasicParsing -Uri "https://serkal.de/dl/$($package.Sum)?release=132"
-        if ($sum.Content.Trim() -ne "$($package.Hash)  $($package.Target)") { throw "Live-Pruefsummendatei abweichend: $($package.Sum)" }
+        if ((Get-ResponseText $sum) -ne "$($package.Hash)  $($package.Target)") { throw "Live-Pruefsummendatei abweichend: $($package.Sum)" }
         Invoke-WebRequest -UseBasicParsing -Uri "https://serkal.de/dl/$($package.Target)?release=132" -OutFile $download
         if ((Get-FileHash -LiteralPath $download -Algorithm SHA256).Hash -ne $package.Hash) { throw "Live-Pruefsumme abweichend: $($package.Target)" }
     }
     foreach ($page in $pages) {
         $live = Invoke-WebRequest -UseBasicParsing -Uri "https://serkal.de/${page}?release=132"
-        if ($live.Content.Trim() -ne (Get-Content -LiteralPath "$stage\up\$page" -Raw -Encoding UTF8).Trim()) { throw "Live-Seite abweichend: $page" }
+        if ((Get-ResponseText $live) -ne (Get-Content -LiteralPath "$stage\up\$page" -Raw -Encoding UTF8).Trim()) { throw "Live-Seite abweichend: $page" }
     }
     Write-Host 'FERTIG: Windows, Ubuntu und die Website sind live geprueft.'
 } catch {
