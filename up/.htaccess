@@ -9,9 +9,15 @@ RewriteRule ^(.*)$ https://serkal.de/$1 [R=301,L]
 RewriteRule ^$ https://serkal.de/index.html [R=301,L]
 
 
-# Alte Startadressen dauerhaft stilllegen.
-# THE_REQUEST erfasst auch Alias-Aufrufe, die Apache per MultiViews aufloest.
-RewriteCond %{THE_REQUEST} "\s/+(?:start\.html|start-en\.html|home-en\.html|index-en|index\.en\.html)(?:[?\s])"
+# Alte Startadressen dauerhaft auf ihre Nachfolger umleiten.
+# THE_REQUEST erfasst den vom Browser angeforderten Pfad auch bei MultiViews.
+RewriteCond %{THE_REQUEST} "\s/+start\.html(?:[?\s])"
+RewriteRule ^ https://serkal.de/index.html [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+(?:start-en\.html|index-en)(?:[?\s])"
+RewriteRule ^ https://serkal.de/index-en.html [R=301,L]
+
+# Andere stillgelegte Varianten unveraendert lassen.
+RewriteCond %{THE_REQUEST} "\s/+(?:home-en\.html|index\.en\.html)(?:[?\s])"
 RewriteRule ^ - [G,L]
 
 # Downloadseiten und alte Dateilinks
