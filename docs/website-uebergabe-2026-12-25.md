@@ -1,0 +1,29 @@
+# Übergabe für den Website-Chatty
+
+Stand 25. Dezember 2026
+
+## Einstieg für den neuen Chat
+
+Dieses Dokument und die zum Auftrag passenden Einträge am [gemeinsamen Schwarzen Brett](https://github.com/KurtV731/serkal_desktop/blob/main/1%20docs/schwarzes_brett.md) reichen als Einstieg. Bei Widersprüchen zählen der aktuelle Auftrag, der tatsächlich veröffentlichte Stand und der jüngste belegte Befund. Ältere Unterlagen nur für eine konkrete offene Frage heranziehen.
+
+## Zuständigkeit und Arbeitsweise
+
+- Website betreut serkal.de und hasa.li, Downloadseiten, Hilfen, Handbücher, Search Console und bei Bedarf Entwürfe für die Kommunikation. CE bearbeitet die Programme, Installer baut und prüft Pakete. Übergaben am gemeinsamen Brett mit direktem Abschnittslink und eindeutigem Status.
+- Kurt arbeitet am Windows-PC mit WinSCP. Für Uploads eine vollständige, pfadunabhängige CMD oder ein komplettes Paket mit allen nötigen Dateien liefern. Sein Downloadordner ist `C:\aus_check`. Vorhandene Befehle und gespeicherte WinSCP-Sitzungen wiederverwenden. Vorbereitungen und Prüfungen direkt erledigen, sobald der Auftrag klar ist.
+- Zwischen GitHub, lokalem Stand nach dem Pull und Live-Website unterscheiden. Ein Screenshot mit abgeschlossenem Upload gilt als Rückmeldung. Danach die öffentlichen Seiten, sichtbare Versionsnummern und Downloads selbst prüfen. Bei Installationspaketen den tatsächlichen Download hashen und mit der Freigabe und der veröffentlichten SHA-256-Datei vergleichen.
+- Neue Änderungen in „Neu in SerKal“ und vergleichbaren Listen oben einfügen. Linktitel und Benutzerhandbuch möglichst versionsneutral halten. Deutsche und englische Fassungen gemeinsam pflegen. Links anklickbar machen. PDF ist Kurts bevorzugtes Handbuchformat.
+
+## SerKal
+
+- [Website-Repository](https://github.com/KurtV731/serkal-pages) · lokal `C:\ppd\serkal\serkal-pages` · Veröffentlichungsordner `up` · WinSCP-Ziel `/serkal.de/`. Die [Website-Kurzübergabe vom November](website-uebergabe-2026-11-20.md) und das [Entwicklerhandbuch](website_entwicklerhandbuch.md) sind Nachschlagewerke.
+- [Windows-/Ubuntu-Downloads](https://serkal.de/serkal-installieren.html), [englische Downloads](https://serkal.de/install-serkal.html) und [Benutzerhandbuch](https://serkal.de/serkal-benutzerhandbuch.html). Die App-eigene Online-Hilfe steht unter `serkal-app-hilfe.html` und `serkal-app-help.html`. Öffentliche Downloads liegen unter `/dl/`. Die Google-Bestätigungsdatei `google911c81a59d3d0a4d.html` gehört ins Webroot.
+- **Weihnachtsedition 1.3.2.W:** Der Installer meldet den Upload bis Schritt 4/5. Der tatsächliche Windows-Download hatte den SHA-256-Abgleich bestanden, danach brach der Prüfschritt für die öffentliche Prüfsummendatei ab. Kurt berichtet inzwischen, dass die Desktop-Weihnachtsedition auf der Website erhältlich ist. Die vollständige Live-Bestätigung konnte ich bei der Übergabe nicht nachprüfen. Zuerst beide Downloadseiten, Versionstexte, Windows-EXE, Ubuntu-DEB und die beiden veröffentlichten Hashes abgleichen. Nur wenn noch ein Schritt fehlt, die [Fertigstellen-CMD](https://chatgpt.com/library?file_id=libfile_113d9832379881919fede183d989ba63&account_id=personal) gemäß [Auftrag am Brett](https://github.com/KurtV731/serkal_desktop/blob/main/1%20docs/schwarzes_brett.md#kurt--website--installer4--weihnachtsedition-132w-zur-ver%C3%B6ffentlichung--24122026) einsetzen. Die CMD ist für die Fertigstellung ohne erneute Übertragung der großen Pakete vorgesehen.
+- **Android Winter Edition und iPhone:** Das sind die verbleibenden CE-Projekte. Website-Texte und Downloadverweise auf die jeweils tatsächlich freigegebene und öffentlich verfügbare Fassung abstimmen. Play- und iPhone-Stand dem Brett entnehmen.
+- **Diagnoseversand:** `serkal-diagnose.php` empfängt Berichte für `support@serkal.de`. Angenommene Anfragen können beim Mailfilter scheitern, daher zählt der echte Posteingang. Kurz- und Langbericht kamen an. Ein späterer Test der sichtbaren Antwortadresse landete in der Spam-Abweisung. Den Empfang und die Antwortadresse mit realistischen Testdaten prüfen, falls das Thema wieder aufgenommen wird.
+- **Search Console:** Zuletzt im Sitemap-Bericht 24 indexierte und drei offene URLs. Bei `index.html` war im alten Crawl die Domainwurzel als Hauptadresse gespeichert, bei `index-en.html` hatte Google noch `start-en.html` gewählt. Live leitete die Wurzel auf `index.html`, und `start-en.html` lieferte 410. Beide aktuellen Startseiten wiesen sich selbst als kanonisch aus. Für `faq-en.html` war der Live-Test erfolgreich und der Indexierungsantrag angenommen. Den aktuellen Status zuerst direkt prüfen. [Sitemap-Bericht](https://search.google.com/search-console/index?resource_id=https%3A%2F%2Fserkal.de%2F&pages=SITEMAP&sitemap=https%3A%2F%2Fserkal.de%2Fsitemap.xml)
+
+## HASA
+
+- [Repository](https://github.com/KurtV731/hasa) · lokal `C:\ppd\hasa` · Veröffentlichungsordner `02 Website`. Erst den gewünschten Git-Stand holen, dann `05 Verwaltung\HASA-Website-Hochladen.bat` ausführen. Die Batch lädt den lokalen Stand über die gespeicherte WinSCP-Sitzung hoch.
+- **HASA 1.3.0:** Startseite und Neuerungen seit 1.2 wurden am 16. Dezember live geprüft. Der [öffentliche Installer](https://hasa.li/download/HASA-1.3.0.user.js) entsprach bytegenau der freigegebenen SHA-256. Der praktische Update-Test in Tampermonkey war noch offen.
+- **Sitemap:** `robots.txt` und `sitemap.xml` mit sieben öffentlichen Seiten liegen im Repository. Die Upload-Batch nimmt beide mit. Ihre Live-Auslieferung nach der Ergänzung wurde hier noch nicht bestätigt. Die Vorschlags-API und die SHA-256-Textdatei sind technische URLs, die in der Sitemap fehlen dürfen. Ein gezielter `noindex`-Header wurde nicht eingerichtet. [Sitemap-Änderung](https://github.com/KurtV731/hasa/commit/909e0f02366f2dfff8b7202caf1da18f600c6fc4)
